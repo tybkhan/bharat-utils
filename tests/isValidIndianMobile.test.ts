@@ -16,6 +16,13 @@ describe("isValidIndianMobile", () => {
     expect(isValidIndianMobile("09876543210")).toBe(true);
   });
 
+  it("accepts parentheses around the country code or first five digits", () => {
+    expect(isValidIndianMobile("(98765) 43210")).toBe(true);
+    expect(isValidIndianMobile("+91 (98765) 43210")).toBe(true);
+    expect(isValidIndianMobile("(+91) 98765 43210")).toBe(true);
+    expect(isValidIndianMobile("(91) 98765 43210")).toBe(true);
+  });
+
   it("accepts spaces and hyphens", () => {
     expect(isValidIndianMobile("98765 43210")).toBe(true);
     expect(isValidIndianMobile("98765-43210")).toBe(true);

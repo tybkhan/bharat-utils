@@ -12,6 +12,13 @@ describe("formatIndianMobile", () => {
     expect(formatIndianMobile("09876543210")).toBe("+91 98765 43210");
   });
 
+  it("handles parentheses around the country code or first five digits", () => {
+    expect(formatIndianMobile("(98765) 43210")).toBe("+91 98765 43210");
+    expect(formatIndianMobile("+91 (98765) 43210")).toBe("+91 98765 43210");
+    expect(formatIndianMobile("(+91) 98765 43210")).toBe("+91 98765 43210");
+    expect(formatIndianMobile("(91) 98765 43210")).toBe("+91 98765 43210");
+  });
+
   it("returns null for invalid numbers", () => {
     expect(formatIndianMobile("12345")).toBeNull();
     expect(formatIndianMobile("5876543210")).toBeNull();

@@ -2,11 +2,11 @@ import { compact } from "./text";
 
 /**
  * The bare 10-digit number from however someone typed it: "+91 98765-43210",
- * "919876543210", "09876543210". Returns null if what's left isn't a
- * mobile number (10 digits starting 6-9).
+ * "(98765) 43210", "(+91) 98765 43210", "919876543210", "09876543210".
+ * Returns null if what's left isn't a mobile number (10 digits starting 6-9).
  */
 export function mobileDigits(value: unknown): string | null {
-  let digits = compact(value);
+  let digits = compact(value)?.replace(/[()]/g, "") ?? null;
   if (!digits) return null;
 
   if (digits.startsWith("+91")) digits = digits.slice(3);
